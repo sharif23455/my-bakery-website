@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আমার বেকারি - তাজা পণ্যের জন্য</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fff8f0;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #d35400;
+        }
+        
+        .logo span {
+            color: #f39c12;
+        }
+        
+        .menu-btn {
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: #d35400;
+            cursor: pointer;
+        }
+        
+        nav {
+            position: fixed;
+            top: 60px;
+            right: -100%;
+            width: 70%;
+            height: 100vh;
+            background: #fff;
+            transition: 0.3s;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+        }
+        
+        nav.active {
+            right: 0;
+        }
+        
+        nav ul {
+            list-style: none;
+            padding: 20px;
+        }
+        
+        nav ul li {
+            margin-bottom: 20px;
+        }
+        
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 18px;
+            display: block;
+            padding: 10px 0;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #d35400;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            background: none;
+            border: none;
+            color: #d35400;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            margin-top: 60px;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .hero-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #d35400;
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e67e22;
+        }
+        
+        .features {
+            padding: 80px 0;
+            background-color: #fff;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #777;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: #fff8f0;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card i {
+            font-size: 40px;
+            color: #d35400;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .products {
+            padding: 80px 0;
+            background-color: #fff8f0;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+        }
+        
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-img {
+            height: 200px;
+            background-color: #f5d5b3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .product-img i {
+            font-size: 60px;
+            color: #d35400;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .product-content p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-weight: bold;
+            color: #d35400;
+            font-size: 1.2rem;
+        }
+        
+        .order {
+            padding: 80px 0;
+            background: linear-gradient(to right, #d35400, #e67e22);
+            color: #fff;
+            text-align: center;
+        }
+        
+        .order h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .order p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        
+        .order-form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        footer {
+            background-color: #333;
+            color: #fff;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section p, .footer-section li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: #444;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            transition: background-color 0.3s;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: #d35400;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+        }
+        
+        @media (min-width: 768px) {
+            .feature-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .menu-btn, .close-btn {
+                display: none;
+            }
+            
+            nav {
+                position: static;
+                width: auto;
+                height: auto;
+                background: none;
+                box-shadow: none;
+            }
+            
+            nav ul {
+                display: flex;
+                padding: 0;
+            }
+            
+            nav ul li {
+                margin-bottom: 0;
+                margin-left: 25px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-container">
+            <div class="logo">আমার বেকারি</div>
+            <button class="menu-btn"><i class="fas fa-bars"></i></button>
+            <nav id="nav">
+                <button class="close-btn"><i class="fas fa-times"></i></button>
+                <ul>
+                    <li><a href="#">হোম</a></li>
+                    <li><a href="#">পণ্য</a></li>
+                    <li><a href="#">সেবা</a></li>
+                    <li><a href="#">যোগাযোগ</a></li>
+                    <li><a href="#" class="btn">অর্ডার করুন</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>তাজা বেকড পণ্য প্রতিদিন</h1>
+            <p>আমাদের বিশেষ রেসিপি এবং উচ্চ মানের উপাদান দিয়ে তৈরি, আমাদের পেস্ট্রি, কেক এবং রুটি আপনার দিনকে মিষ্টি করে তুলবে।</p>
+            <a href="#order" class="btn">আজই অর্ডার করুন</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>কেন আমাদের পণ্য পছন্দ করবেন</h2>
+                <p>আমরা শুধুমাত্র সেরা উপাদান ব্যবহার করি এবং প্রতিটি পণ্য প্রেম ও যত্ন সহকারে তৈরি করি।</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>তাজা উপাদান</h3>
+                    <p>আমরা শুধুমাত্র তাজা, প্রিমিয়াম মানের উপাদান ব্যবহার করি আমাদের সমস্ত পণ্য তৈরিতে।</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-mortar-pestle"></i>
+                    <h3>বাড়ির মতো রেসিপি</h3>
+                    <p>আমাদের রেসিপিগুলো প্রজন্ম থেকে প্রজন্মান্তরে চলে আসছে, প্রতিটিতে একটি অনন্য স্বাদ নিয়ে।</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-truck"></i>
+                    <h3>দ্রুত ডেলিভারি</h3>
+                    <p>আমরা অর্ডার করার পর ২ ঘন্টার মধ্যে শহরের যেকোনো প্রান্তে তাজা পণ্য পৌঁছে দিই।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>আমাদের জনপ্রিয় পণ্য</h2>
+                <p>আমাদের বিশেষত্ব পণ্য যা গ্রাহকদের দ্বারা অত্যন্ত পছন্দ করা হয়</p>
+            </div>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-birthday-cake"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>কাস্টম কেক</h3>
+                        <p>যেকোনো অনুষ্ঠানের জন্য কাস্টম তৈরি কেক</p>
+                        <div class="price">৳ ১২০০起</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>আর্টিসান ব্রেড</h3>
+                        <p>তাজা বেকড দৈনিক রুটি</p>
+                        <div class="price">৳ ২০০起</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-cookie"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>কুকিজ</h3>
+                        <p>বিভিন্ন স্বাদের হোমমেড কুকিজ</p>
+                        <div class="price">৳ ৩০০起</div>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">
+                        <i class="fas fa-pie"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3>পাই</h3>
+                        <p>মৌসুমী ফল দিয়ে তৈরি সুস্বাদু পাই</p>
+                        <div class="price">৳ ৪৫০起</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="order">
+        <div class="container">
+            <h2>আজই অর্ডার করুন</h2>
+            <p>নিচের ফর্ম পূরণ করুন এবং আমরা ASAP আপনার সাথে যোগাযোগ করব</p>
+            <form class="order-form">
+                <div class="form-group">
+                    <input type="text" placeholder="আপনার নাম" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="আপনার ফোন নম্বর" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="আপনার অর্ডারের বিবরণ" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn">অর্ডার জমা দিন</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-section">
+                    <h3>আমার বেকারি</h3>
+                    <p>আমরা গর্বিতভাবে স্থানীয়ভাবে তৈরি পেস্ট্রি, কেক এবং রুটি সরবরাহ করি যা আপনার মুখে জল আনে।</p>
+                </div>
+                <div class="footer-section">
+                    <h3>যোগাযোগ</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> ১২৩ বেকারি স্ট্রিট, শহর</p>
+                    <p><i class="fas fa-phone"></i> +৮৮০ ১৭XX-XXXXXX</p>
+                    <p><i class="fas fa-envelope"></i> info@amarbakery.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>ঘন্টা</h3>
+                    <p>সোম-শুক্র: ৮:০০ AM - ৯:০০ PM</p>
+                    <p>শনি-রবি: ৯:০০ AM - ১০:০০ PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>আমাদের অনুসরণ করুন</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; ২০২৩ আমার বেকারি। সকল права защищены।</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // মোবাইল মেনু টগল
+        const menuBtn = document.querySelector('.menu-btn');
+        const closeBtn = document.querySelector('.close-btn');
+        const nav = document.getElementById('nav');
+        
+        menuBtn.addEventListener('click', () => {
+            nav.classList.add('active');
+        });
+        
+        closeBtn.addEventListener('click', () => {
+            nav.classList.remove('active');
+        });
+        
+        // ফর্ম সাবমিশন হ্যান্ডলিং
+        document.querySelector('.order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('আপনার অর্ডারটি সফলভাবে জমা হয়েছে! আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
